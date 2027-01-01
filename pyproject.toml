@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kiri-recipes"
+version = "0.1.0"
+description = "Model-specific optimization recipes, pure-PyTorch ports, and Graph IR exporters for KIRI (kiri-opt)"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Yieldspace" }]
+requires-python = ">=3.10"
+dependencies = [
+    "kiri-opt>=0.7.0",
+    "datasets>=2.18",
+    "huggingface-hub>=0.23",
+    "jiwer>=3.0",
+    "sentencepiece>=0.2",
+    "soundfile>=0.12",
+]
+
+[project.entry-points."kiri.adapters"]
+chibi-asr = "kiri_recipes.chibi.recipe_asr:ChibiASRRecipe"
+chibi-asr-v2 = "kiri_recipes.chibi.recipe_asr_v2:ChibiASRv2Recipe"
+chibi-tts = "kiri_recipes.chibi.recipe_tts:ChibiTTSRecipe"
+haas = "kiri_recipes.haas.recipe:HaasRecipe"
+irodori-tts = "kiri_recipes.irodori.recipe:IrodoriTTSRecipe"
+whisper = "kiri_recipes.whisper.recipe:WhisperRecipe"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["kiri_recipes*"]
